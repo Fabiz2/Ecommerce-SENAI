@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Produtos Ecommerce</title>
+    <link rel="stylesheet" th:href="@{/css/style.css(v=1.1)}">
+</head>
+<body>
+<header>
+    <div class="titulo">
+        <h1>Todos produtos</h1>
+        <h1>Meus produtos</h1>
+    </div>
+    <div class="button">
+        <button>Novo produto</button>
+        <img src="https://s3.static.brasilescola.uol.com.br/be/2020/05/cara.jpg" alt="">
+    </div>
+</header>
+<h2>Meus pedidos</h2>
+<div class="container">
+    <div th:each="produto : ${produtos}" class="item">
+        <img th:src="${produto.url}">
+        <div class="sessao">
+            <div class="nome">
+                <p th:text="${produto.nome}" ></p>
+                <p th:text="${'R$' + produto.valor}" ></p>
+            </div>
+                <p th:text="${produto.descricao}" class="descricao"></p>
+        </div>
+    </div>
+</div>
+</body>
+</html>
